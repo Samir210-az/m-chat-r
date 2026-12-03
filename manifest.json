@@ -1,7 +1,7 @@
 {
-  "name": "AN Psixoloji Mərkəzi — M-CHAT-R",
+  "name": "M-CHAT-R",
   "short_name": "M-CHAT-R",
-  "description": "AN Psixoloji Dəstək və Reabilitasiya Mərkəzi — Autizm Skriniq Testi",
+  "description": "Autizm Skriniq Testi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
