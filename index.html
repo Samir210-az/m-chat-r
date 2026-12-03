@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png?v=2">
-<title>M-CHAT-R — AN Psixoloji Mərkəzi</title>
+<title>M-CHAT-R</title>
 <meta name="description" content="Autizm riski üçün 20 suallıq skrininq (AZ, RU, EN). Diaqnoz qoymur.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mchat.aze-ai.az/">
@@ -474,9 +474,9 @@ footer{background:#0f0a0d;color:rgba(255,255,255,.32);
 <!-- ── NAV ── -->
 <nav class="top-nav">
   <a href="#" class="nav-brand">
-    <img src="https://raw.githubusercontent.com/Samir210-az/an-merkezi/main/logo.png"
-         alt="AN" onerror="this.style.display='none'">
-    <span>AN Mərkəzi</span>
+    <img src="sg-logo.png"
+         alt="Logo" onerror="this.style.display='none'">
+    <span>SECURITY GROUP</span>
   </a>
   <div class="nav-right">
     <button class="btn-guide" onclick="openGuide()">
@@ -613,8 +613,8 @@ footer{background:#0f0a0d;color:rgba(255,255,255,.32);
     <div class="result-panel" id="resultPanel">
       <!-- Çap başlığı (yalnız çapda görünür) -->
       <div class="print-header">
-        <img src="https://raw.githubusercontent.com/Samir210-az/an-merkezi/main/logo.png" alt="AN">
-        <h2>AN Psixoloji Dəstək və Reabilitasiya Mərkəzi</h2>
+        <img src="sg-logo.png" alt="Logo">
+        <h2>SECURITY GROUP</h2>
         <p>M-CHAT-R Skriniq Testi Nəticəsi</p>
       </div>
     </div>
@@ -637,7 +637,7 @@ footer{background:#0f0a0d;color:rgba(255,255,255,.32);
 </div>
 
 <footer>
-  <div class="f-name">AN Psixoloji Dəstək və Reabilitasiya Mərkəzi</div>
+  <div class="f-name">SECURITY GROUP</div>
   <p style="font-size:.7rem">Bakı, Nizami r., Rizvan Teymurov 59 · +994 55 415 72 15</p>
   <hr class="f-sep">
   <div class="f-links">
@@ -854,11 +854,9 @@ function submitTest(){
   var resetL=curLang==='ru'?'Начать заново':curLang==='en'?'Reset':'Yenidən';
 
   // İmza bloku
-  var sigOrg=curLang==='ru'?'AN Центр психологической поддержки и реабилитации':
-             curLang==='en'?'AN Psychological Support and Rehabilitation Centre':
-             'AN Psixoloji Dəstək və Reabilitasiya Mərkəzi';
-  var dirTitle=curLang==='ru'?'Директор':curLang==='en'?'Director':'Direktor';
-  var dirName='Nahidə Axundova';
+  var sigOrg=curLang==='ru'?'SECURITY GROUP':
+             curLang==='en'?'SECURITY GROUP':
+             'SECURITY GROUP';
   var specTitle=curLang==='ru'?'Специалист':curLang==='en'?'Clinician':'Mütəxəssis';
   var dateLabel=curLang==='ru'?'Дата':curLang==='en'?'Date':'Tarix';
   var examDateVal=childData.date
@@ -890,11 +888,6 @@ function submitTest(){
       '<div class="signature-block">'+
         '<div class="sig-org">'+sigOrg+'</div>'+
         '<div class="sig-line">'+
-          '<div class="sig-item">'+
-            '<div class="sig-underline"></div>'+
-            '<div class="sig-name">'+dirName+'</div>'+
-            '<div class="sig-title">'+dirTitle+'</div>'+
-          '</div>'+
           (childData.doctor?
           '<div class="sig-item">'+
             '<div class="sig-underline"></div>'+
