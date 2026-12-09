@@ -144,9 +144,9 @@ function renderTable(){
     const actionBtn = r.approved
       ? `<button class="rc-btn revoke" onclick="toggleApprove('${r._key}',false)">Deaktiv et</button>`
       : `<button class="rc-btn approve" onclick="toggleApprove('${r._key}',true)">Aktivləşdir</button>`;
-    const waMsg = encodeURIComponent(`Salam ${r.adSoyad||''}, ${TOOL_TITLE} hesabınız aktivləşdirildi. İndi daxil ola bilərsiniz: https://mchat.aze-ai.az`);
+    const waMsg = encodeURIComponent(`Salam ${r.adSoyad||''}, sizin ${r.phone||''} nömrəli hesabınız ${TOOL_TITLE} sistemində aktiv edildi. İndi daxil ola bilərsiniz: https://mchat.aze-ai.az`);
     const waNum = waNumber(r.phone);
-    const waBtn = (r.approved && waNum) ? `<a class="rc-btn wa" href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" rel="noopener noreferrer">WhatsApp bildiriş</a>` : '';
+    const waBtn = (r.approved && waNum) ? `<a class="rc-btn wa" href="https://api.whatsapp.com/send?phone=${waNum}&text=${waMsg}" target="_blank" rel="noopener noreferrer">WhatsApp bildiriş</a>` : '';
     return `<div class="reg-card">${status}${tag}<div class="rc-name">${esc(r.adSoyad)}</div>
       <div class="rc-row">🏢 <span>${esc(r.isYeri)}</span></div>
       <div class="rc-row">📞 <span>${esc(r.phone)}</span></div>
