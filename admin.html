@@ -144,14 +144,22 @@ function renderTable(){
     const actionBtn = r.approved
       ? `<button class="rc-btn revoke" onclick="toggleApprove('${r._key}',false)">Deaktiv et</button>`
       : `<button class="rc-btn approve" onclick="toggleApprove('${r._key}',true)">Aktivləşdir</button>`;
-    const waMsg = encodeURIComponent(`Salam ${r.adSoyad||''}, ${TOOL_TITLE} hesabınız aktivləşdirildi. İstifadə edə bilərsiniz.`);
-    const waBtn = r.approved ? '' : `<a class="rc-btn wa" href="https://wa.me/${(r.phone||'').replace('+','')}?text=${waMsg}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`;
+    const waMsg = encodeURIComponent(`Salam ${r.adSoyad||''}, ${TOOL_TITLE} hesabınız aktivləşdirildi. İndi daxil ola bilərsiniz: https://mchat.aze-ai.az`);
+    const waNum = waNumber(r.phone);
+    const waBtn = (r.approved && waNum) ? `<a class="rc-btn wa" href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" rel="noopener noreferrer">WhatsApp bildiriş</a>` : '';
     return `<div class="reg-card">${status}${tag}<div class="rc-name">${esc(r.adSoyad)}</div>
       <div class="rc-row">🏢 <span>${esc(r.isYeri)}</span></div>
       <div class="rc-row">📞 <span>${esc(r.phone)}</span></div>
       <div class="rc-row">📅 <span>${d}</span></div>
       <div class="rc-actions">${actionBtn}${waBtn}</div></div>`;
   }).join('');
+}
+function waNumber(p){
+  let d = String(p||'').replace(/\D/g,'');
+  if(d.startsWith('994')) return d.length===12 ? d : '';
+  if(d.length===10 && d[0]==='0') return '994'+d.slice(1);
+  if(d.length===9) return '994'+d;
+  return '';
 }
 function toggleApprove(key, val){
   adminDb.ref('registrations/'+TOOL_ID+'/'+key+'/approved').set(val);
